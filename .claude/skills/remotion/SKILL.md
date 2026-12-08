@@ -1,135 +1,160 @@
 ---
 name: remotion
-description: Best practices and comprehensive guide for Remotion - programmatic video creation in React with animations, compositions, and media handling
-version: 1.0.0
-author: remotion-dev
-repo: https://github.com/remotion-dev/skills
-license: MIT
-tags: [Video, React, Animation, Remotion, Composition, Media, 3D, Audio, Captions, Charts, Lottie, Tailwind]
-dependencies: [remotion>=4.0.0, react>=18.0.0]
+description: Toolkit-specific Remotion patterns — custom transitions, shared components, and project conventions. For core Remotion framework knowledge (hooks, animations, rendering, etc.), see the `remotion-official` skill.
 ---
 
-# Remotion - Video Creation in React
+# Remotion — Toolkit Extensions
 
-Comprehensive skill set for creating programmatic videos using Remotion, a framework for creating videos programmatically using React.
+> **Core Remotion knowledge** lives in `.claude/skills/remotion-official/` (synced from the official [remotion-dev/skills](https://github.com/remotion-dev/skills) repo). This file covers **toolkit-specific** patterns only.
 
-## When to use
+## Shared Components
 
-Use this skill whenever you are dealing with Remotion code to obtain domain-specific knowledge about:
-
-- Creating video compositions with React components
-- Animating elements using frame-based animations
-- Working with audio, video, and image assets
-- Building charts and data visualizations
-- Implementing text animations and captions
-- Using 3D content with Three.js
-- Applying transitions and sequencing
-- Integrating Tailwind CSS and Lottie animations
-
-## Core Concepts
-
-Remotion allows you to create videos using:
-- **React Components**: Build video content with familiar React syntax
-- **Frame-based Animations**: All animations driven by `useCurrentFrame()` hook
-- **Compositions**: Define video compositions with duration, dimensions, and props
-- **Assets**: Import and manipulate images, videos, audio, and fonts
-- **Rendering**: Export videos programmatically with customizable settings
-
-## Key Features
-
-- Frame-by-frame control over animations
-- Dynamic metadata calculation
-- Media processing (trimming, volume, speed, pitch)
-- Caption generation and display
-- Data visualization with charts
-- 3D content integration
-- Professional text animations
-- Scene transitions and sequencing
-
-## How to use
-
-Read individual rule files for detailed explanations and code examples:
-
-### Core Animation & Timing
-- **[references/animations.md](references/animations.md)** - Fundamental animation techniques for Remotion
-- **[references/timing.md](references/timing.md)** - Interpolation curves: linear, easing, spring animations
-- **[references/sequencing.md](references/sequencing.md)** - Delay, trim, and limit duration of items
-- **[references/trimming.md](references/trimming.md)** - Cut the beginning or end of animations
-
-### Compositions & Metadata
-- **[references/compositions.md](references/compositions.md)** - Defining compositions, stills, folders, default props
-- **[references/calculate-metadata.md](references/calculate-metadata.md)** - Dynamically set composition duration, dimensions, and props
-
-### Assets & Media
-- **[references/assets.md](references/assets.md)** - Importing images, videos, audio, and fonts
-- **[references/images.md](references/images.md)** - Embedding images using the Img component
-- **[references/videos.md](references/videos.md)** - Embedding videos with trimming, volume, speed, looping, pitch
-- **[references/audio.md](references/audio.md)** - Using audio and sound with trimming, volume, speed, pitch
-- **[references/gifs.md](references/gifs.md)** - Displaying GIFs synchronized with timeline
-
-### Text & Typography
-- **[references/text-animations.md](references/text-animations.md)** - Typography and text animation patterns
-- **[references/measuring-text.md](references/measuring-text.md)** - Measuring text dimensions, fitting text, checking overflow
-- **[references/fonts.md](references/fonts.md)** - Loading Google Fonts and local fonts
-
-### Captions & Transcription
-- **[references/display-captions.md](references/display-captions.md)** - Displaying captions with TikTok-style pages and word highlighting
-- **[references/import-srt-captions.md](references/import-srt-captions.md)** - Importing .srt subtitle files using @remotion/captions
-- **[references/transcribe-captions.md](references/transcribe-captions.md)** - Transcribing audio to generate captions
-
-### Data Visualization
-- **[references/charts.md](references/charts.md)** - Chart and data visualization patterns
-
-### Advanced Features
-- **[references/3d.md](references/3d.md)** - 3D content using Three.js and React Three Fiber
-- **[references/lottie.md](references/lottie.md)** - Embedding Lottie animations
-- **[references/transitions.md](references/transitions.md)** - Scene transition patterns
-
-### Styling & Layout
-- **[references/tailwind.md](references/tailwind.md)** - Using TailwindCSS in Remotion
-- **[references/measuring-dom-nodes.md](references/measuring-dom-nodes.md)** - Measuring DOM element dimensions
-
-### Media Processing (Mediabunny)
-- **[references/can-decode.md](references/can-decode.md)** - Check if a video can be decoded by the browser
-- **[references/extract-frames.md](references/extract-frames.md)** - Extract frames from videos at specific timestamps
-- **[references/get-audio-duration.md](references/get-audio-duration.md)** - Getting the duration of an audio file
-- **[references/get-video-dimensions.md](references/get-video-dimensions.md)** - Getting the width and height of a video file
-- **[references/get-video-duration.md](references/get-video-duration.md)** - Getting the duration of a video file
-
-## Quick Start Example
+Reusable video components in `lib/components/`. Import in templates via:
 
 ```tsx
-import { useCurrentFrame, useVideoConfig, interpolate } from "remotion";
-
-export const MyComposition = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const opacity = interpolate(frame, [0, 2 * fps], [0, 1], {
-    extrapolateRight: 'clamp',
-  });
-
-  return (
-    <div style={{ opacity }}>
-      <h1>Hello Remotion!</h1>
-    </div>
-  );
-};
+import { AnimatedBackground, SlideTransition, Label } from '../../../../lib/components';
 ```
 
-## Best Practices
+| Component | Purpose |
+|-----------|---------|
+| `AnimatedBackground` | Floating shapes background (variants: subtle, tech, warm, dark) |
+| `SlideTransition` | Scene transitions (fade, zoom, slide-up, blur-fade) |
+| `Label` | Floating label badge with optional JIRA reference |
+| `Vignette` | Cinematic edge darkening overlay |
+| `LogoWatermark` | Corner logo branding |
+| `SplitScreen` | Side-by-side video comparison |
+| `NarratorPiP` | Picture-in-picture presenter overlay |
+| `Envelope` | 3D envelope with opening flap animation |
+| `PointingHand` | Animated hand emoji with slide-in and pulse |
+| `MazeDecoration` | Animated isometric grid decoration for corners |
 
-1. **Always use `useCurrentFrame()`** - Drive all animations from the current frame
-2. **Avoid CSS animations** - They won't render correctly in videos
-3. **Think in seconds** - Multiply time in seconds by `fps` for frame calculations
-4. **Use interpolate for smooth animations** - Built-in interpolation with easing functions
-5. **Clamp extrapolation** - Prevent values from exceeding intended ranges
-6. **Test frequently** - Preview in Remotion Studio before rendering
+## Custom Transitions
 
-## Resources
+The toolkit includes a transitions library at `lib/transitions/` for scene-to-scene effects beyond the official `@remotion/transitions` package.
 
-- **Documentation**: https://www.remotion.dev/docs
-- **Repository**: https://github.com/remotion-dev/remotion
-- **Skills Repository**: https://github.com/remotion-dev/skills
-- **Community**: Discord and GitHub Discussions
-- **License**: MIT
+### Using TransitionSeries
+
+```tsx
+import { TransitionSeries, linearTiming } from '@remotion/transitions';
+// Import custom transitions from lib (adjust path based on your project location)
+import { glitch, lightLeak, clockWipe, checkerboard } from '../../../../lib/transitions';
+// Or import from @remotion/transitions for official ones
+import { slide, fade } from '@remotion/transitions/slide';
+
+<TransitionSeries>
+  <TransitionSeries.Sequence durationInFrames={90}>
+    <TitleSlide />
+  </TransitionSeries.Sequence>
+  <TransitionSeries.Transition
+    presentation={glitch({ intensity: 0.8 })}
+    timing={linearTiming({ durationInFrames: 30 })}
+  />
+  <TransitionSeries.Sequence durationInFrames={120}>
+    <ContentSlide />
+  </TransitionSeries.Sequence>
+</TransitionSeries>
+```
+
+### Available Custom Transitions
+
+| Transition | Options | Best For |
+|------------|---------|----------|
+| `glitch()` | `intensity`, `slices`, `rgbShift` | Tech demos, edgy reveals, cyberpunk |
+| `rgbSplit()` | `direction`, `displacement` | Modern tech, energetic transitions |
+| `zoomBlur()` | `direction`, `blurAmount` | CTAs, high-energy moments, impact |
+| `lightLeak()` | `temperature`, `direction` | Celebrations, film aesthetic, warm moments |
+| `clockWipe()` | `startAngle`, `direction`, `segments` | Time-related content, playful reveals |
+| `pixelate()` | `maxBlockSize`, `gridSize`, `scanlines`, `glitchArtifacts`, `randomness` | Retro/gaming, digital transformations |
+| `checkerboard()` | `gridSize`, `pattern`, `stagger`, `squareAnimation` | Playful reveals, structured transitions |
+
+**Checkerboard patterns:** `sequential`, `random`, `diagonal`, `alternating`, `spiral`, `rows`, `columns`, `center-out`, `corners-in`
+
+### Transition Examples
+
+```tsx
+// Tech/cyberpunk feel
+glitch({ intensity: 0.8, slices: 8, rgbShift: true })
+
+// Warm celebration
+lightLeak({ temperature: 'warm', direction: 'right' })
+
+// High energy zoom
+zoomBlur({ direction: 'in', blurAmount: 20 })
+
+// Chromatic aberration
+rgbSplit({ direction: 'diagonal', displacement: 30 })
+
+// Clock sweep reveal
+clockWipe({ direction: 'clockwise', startAngle: 0 })
+
+// Retro pixelation
+pixelate({ maxBlockSize: 50, glitchArtifacts: true })
+
+// Checkerboard patterns
+checkerboard({ pattern: 'diagonal', gridSize: 8 })
+checkerboard({ pattern: 'spiral', gridSize: 10 })
+checkerboard({ pattern: 'center-out', squareAnimation: 'scale' })
+```
+
+### Transition Duration Guidelines
+
+| Type | Frames | Notes |
+|------|--------|-------|
+| Quick cut | 15-20 | Fast, punchy |
+| Standard | 30-45 | Most common |
+| Dramatic | 50-60 | Slow reveals |
+| Glitch effects | 20-30 | Should feel sudden |
+| Light leak | 45-60 | Needs time to sweep |
+
+### Preview Transitions
+
+Run the showcase gallery to see all transitions:
+
+```bash
+cd showcase/transitions && npm run studio
+```
+
+## Toolkit Best Practices
+
+1. **Frame-based animations only** — Avoid CSS transitions/animations; they cause flickering during render
+2. **Use fps from useVideoConfig()** — Make animations frame-rate independent
+3. **Clamp interpolations** — Use `extrapolateRight: 'clamp'` to prevent runaway values
+4. **Use OffthreadVideo** — Better performance than `<Video>` for complex compositions
+5. **delayRender for async** — Always block rendering until data is ready
+6. **staticFile for assets** — Reference files from `public/` folder correctly
+7. **All projects use 30fps** — Timing: frames = seconds × 30
+8. **playbackRate must be constant** — For variable/extreme speeds, pre-process with FFmpeg
+
+## Project Timing Conventions
+
+| Scene Type | Duration | Notes |
+|------------|----------|-------|
+| Title | 3-5s (90-150f) | Logo + headline |
+| Overview | 10-20s | 3-5 bullet points |
+| Demo | 10-30s | Adjust playbackRate to fit |
+| Stats | 8-12s | 3-4 stat cards |
+| Credits | 5-10s | Quick fade |
+
+**Pacing:** ~150 words/minute for voiceover. Voiceover drives timing.
+
+## Advanced API
+
+For detailed API documentation on all hooks, components, renderer, Lambda, and Player APIs, see [reference.md](reference.md).
+
+## License Note
+
+Remotion has a special license. Companies may need to obtain a license for commercial use. Check https://remotion.dev/license
+
+---
+
+## Feedback & Contributions
+
+If this skill is missing information or could be improved:
+
+- **Missing a pattern?** Describe what you needed
+- **Found an error?** Let me know what's wrong
+- **Want to contribute?** I can help you:
+  1. Update this skill with improvements
+  2. Create a PR to github.com/digitalsamba/claude-code-video-toolkit
+
+Just say "improve this skill" and I'll guide you through updating `.claude/skills/remotion/SKILL.md`.
