@@ -1,0 +1,5 @@
+# media files
+montage/01_raw/*
+montage/06_renders/*/*
+montage/07_exports/*/*
+!**/.gitkeep
